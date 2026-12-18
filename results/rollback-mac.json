@@ -1,0 +1,72 @@
+{
+  "source": "Сводка по выводу make demo на Mac, предоставленному автором. Во всех трёх проверках docs=22, domain=ok.",
+  "build": "1a96aac869862639",
+  "steps": [
+    {
+      "config": "baseline",
+      "replay": false,
+      "account_rid": "a71484941ff748818bfa6eb6dde6365d",
+      "messages": [
+        {
+          "rid": "a71484941ff748818bfa6eb6dde6365d",
+          "config": "baseline",
+          "state": "done"
+        },
+        {
+          "rid": "556e647d10bd40cdb124f5d3c954bfc5",
+          "config": "baseline",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "config": "candidate",
+      "replay": true,
+      "account_rid": "a71484941ff748818bfa6eb6dde6365d",
+      "messages": [
+        {
+          "rid": "a71484941ff748818bfa6eb6dde6365d",
+          "config": "baseline",
+          "state": "done"
+        },
+        {
+          "rid": "556e647d10bd40cdb124f5d3c954bfc5",
+          "config": "baseline",
+          "state": "done"
+        },
+        {
+          "rid": "211b2bfac4a4454ab3f8fb8a913782ba",
+          "config": "candidate",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "config": "baseline",
+      "replay": true,
+      "account_rid": "a71484941ff748818bfa6eb6dde6365d",
+      "messages": [
+        {
+          "rid": "a71484941ff748818bfa6eb6dde6365d",
+          "config": "baseline",
+          "state": "done"
+        },
+        {
+          "rid": "556e647d10bd40cdb124f5d3c954bfc5",
+          "config": "baseline",
+          "state": "done"
+        },
+        {
+          "rid": "211b2bfac4a4454ab3f8fb8a913782ba",
+          "config": "candidate",
+          "state": "done"
+        },
+        {
+          "rid": "1ea86678d0cc42c281b7ea2a3055faf7",
+          "config": "baseline",
+          "state": "done"
+        }
+      ]
+    }
+  ]
+}

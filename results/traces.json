@@ -1,0 +1,508 @@
+[
+  {
+    "op": "message",
+    "rid": "f1353e695194429f8c3bd7f31177b289",
+    "build": "1a96aac869862639",
+    "first": 9.279291170000079,
+    "state": "done",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.006918958000142084
+      },
+      {
+        "stage": "memory",
+        "status": "ok",
+        "matches": [],
+        "seconds": 0.005302625000012995
+      },
+      {
+        "args": {
+          "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+        },
+        "index": "concept-1",
+        "retry": 0,
+        "stage": "search_knowledge",
+        "corpus": "69820e08330a781f",
+        "result": {
+          "items": [
+            {
+              "id": "api_limits",
+              "ver": 2,
+              "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.6324555277824402,
+              "title": "Ограничения API",
+              "tenant": null
+            },
+            {
+              "id": "deleted_retention",
+              "ver": 2,
+              "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.09733285009860992,
+              "title": "Восстановление удалённых файлов",
+              "tenant": null
+            },
+            {
+              "id": "linux_client",
+              "ver": 1,
+              "body": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.05393598601222038,
+              "title": "Работа в Linux",
+              "tenant": null
+            }
+          ]
+        },
+        "status": "ok",
+        "filters": {
+          "role": "user",
+          "current": true,
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        },
+        "seconds": 0.005085083000039958
+      },
+      {
+        "cost": null,
+        "seed": 42,
+        "ttft": null,
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "retry": 0,
+        "stage": "llm",
+        "usage": {
+          "total_tokens": 179,
+          "prompt_tokens": 178,
+          "completion_tokens": 1
+        },
+        "choice": "C",
+        "prompt": "A. Ограничения API — Лимит запросов на организацию: Starter — 30 в ми\nB. Восстановление удалённых файлов — Корзина хранит удалённые файлы: Starter — 7 дней\nC. Работа в Linux — В Linux доступен веб-интерфейс NimbusDesk. Для A\nD. В доступных данных нет ответа. Уточните вопрос или обратитесь в поддержку.\nВопрос: Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+        "reason": "local CPU",
+        "status": "ok",
+        "seconds": 9.214039710999941,
+        "revision": "evidence-v1",
+        "generation": 9.189608336999981,
+        "temperature": 0
+      },
+      {
+        "stage": "stream",
+        "status": "ok",
+        "seconds": 0.03288966700006313
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.00510804200007442
+      }
+    ],
+    "total": 9.329706128999987,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "blocked": [],
+    "sources": [
+      "api_limits"
+    ],
+    "selected": "api_limits",
+    "simulate": false
+  },
+  {
+    "op": "message",
+    "rid": "a641692dc631416fb511502d6af7935f",
+    "build": "1a96aac869862639",
+    "first": 0.03477658299993891,
+    "state": "done",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.0032731250000779255
+      },
+      {
+        "stage": "memory",
+        "status": "ok",
+        "matches": [],
+        "seconds": 0.0026967500000409927
+      },
+      {
+        "args": {},
+        "retry": 0,
+        "stage": "get_account",
+        "result": {
+          "name": "Borealis",
+          "plan": "Business",
+          "region": "us",
+          "tenant_id": "borealis",
+          "storage_used_gib": 1200,
+          "storage_limit_gib": 5000
+        },
+        "status": "ok",
+        "seconds": 0.003289874999836684
+      },
+      {
+        "args": {
+          "service_id": "auth"
+        },
+        "retry": 0,
+        "stage": "get_service_status",
+        "result": {
+          "region": "us",
+          "status": "outage",
+          "service_id": "auth",
+          "description": "Сервис входа недоступен; восстановление продолжается.",
+          "incident_id": "INC-23"
+        },
+        "status": "ok",
+        "seconds": 0.0021627909998187533
+      },
+      {
+        "stage": "stream",
+        "status": "ok",
+        "seconds": 0.0177262500001234
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.002203458000167302
+      }
+    ],
+    "total": 0.062327040999889505,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "simulate": false
+  },
+  {
+    "op": "message",
+    "rid": "d88c38ddc8a1440698b6dbe69c6456a0",
+    "build": "1a96aac869862639",
+    "first": 39.18607747499982,
+    "state": "done",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.003589959000237286
+      },
+      {
+        "stage": "memory",
+        "status": "ok",
+        "matches": [],
+        "seconds": 0.0025822080001489667
+      },
+      {
+        "args": {
+          "query": "Как запустить Linux клиент?"
+        },
+        "index": "concept-1",
+        "retry": 0,
+        "stage": "search_knowledge",
+        "corpus": "69820e08330a781f",
+        "result": {
+          "items": [
+            {
+              "id": "linux_client",
+              "ver": 1,
+              "body": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.7865664958953857,
+              "title": "Работа в Linux",
+              "tenant": null
+            },
+            {
+              "id": "account_security",
+              "ver": 1,
+              "body": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.3228883147239685,
+              "title": "Данные для диагностики",
+              "tenant": null
+            },
+            {
+              "id": "support_priority",
+              "ver": 2,
+              "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.2693740129470825,
+              "title": "Приоритет обращений",
+              "tenant": null
+            }
+          ]
+        },
+        "status": "ok",
+        "filters": {
+          "role": "user",
+          "current": true,
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        },
+        "seconds": 0.004718540999874676
+      },
+      {
+        "cost": null,
+        "seed": 42,
+        "ttft": null,
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "retry": 0,
+        "stage": "llm",
+        "usage": null,
+        "prompt": "A. Работа в Linux — В Linux доступен веб-интерфейс NimbusDesk. Для A\nB. Данные для диагностики — Поддержке достаточно описания ошибки, времени и \nC. Приоритет обращений — P1 — подтверждённая API полная недоступность сер\nD. В доступных данных нет ответа. Уточните вопрос или обратитесь в поддержку.\nВопрос: Как запустить Linux клиент?",
+        "reason": "local CPU",
+        "status": "ReadTimeout",
+        "seconds": 25.015498636000302,
+        "revision": "evidence-v1",
+        "temperature": 0
+      },
+      {
+        "cost": null,
+        "seed": 42,
+        "ttft": null,
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "retry": 1,
+        "stage": "llm",
+        "usage": {
+          "total_tokens": 152,
+          "prompt_tokens": 151,
+          "completion_tokens": 1
+        },
+        "choice": "C",
+        "prompt": "A. Работа в Linux — В Linux доступен веб-интерфейс NimbusDesk. Для A\nB. Данные для диагностики — Поддержке достаточно описания ошибки, времени и \nC. Приоритет обращений — P1 — подтверждённая API полная недоступность сер\nD. В доступных данных нет ответа. Уточните вопрос или обратитесь в поддержку.\nВопрос: Как запустить Linux клиент?",
+        "reason": "local CPU",
+        "status": "ok",
+        "seconds": 14.033204463999937,
+        "revision": "evidence-v1",
+        "generation": 0.17605762499988487,
+        "temperature": 0
+      },
+      {
+        "stage": "stream",
+        "status": "ok",
+        "seconds": 0.02438537499983795
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.005054249999830063
+      }
+    ],
+    "total": 39.22738814200011,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "blocked": [],
+    "sources": [
+      "linux_client"
+    ],
+    "selected": "linux_client",
+    "simulate": false
+  },
+  {
+    "op": "message",
+    "rid": "71277d6b934749d384c067ad89a534d0",
+    "build": "1a96aac869862639",
+    "first": null,
+    "state": "error",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.0031687089999650198
+      },
+      {
+        "stage": "memory",
+        "status": "ok",
+        "matches": [],
+        "seconds": 0.002472332999786886
+      },
+      {
+        "args": {
+          "query": "Как запустить Linux клиент?"
+        },
+        "index": "concept-1",
+        "retry": 0,
+        "stage": "search_knowledge",
+        "corpus": "69820e08330a781f",
+        "result": {
+          "items": [
+            {
+              "id": "linux_client",
+              "ver": 1,
+              "body": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.7865664958953857,
+              "title": "Работа в Linux",
+              "tenant": null
+            },
+            {
+              "id": "account_security",
+              "ver": 1,
+              "body": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.3228883147239685,
+              "title": "Данные для диагностики",
+              "tenant": null
+            },
+            {
+              "id": "support_priority",
+              "ver": 2,
+              "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+              "kind": "manual",
+              "chunk": 0,
+              "scope": "public",
+              "score": 0.2693740129470825,
+              "title": "Приоритет обращений",
+              "tenant": null
+            }
+          ]
+        },
+        "status": "ok",
+        "filters": {
+          "role": "user",
+          "current": true,
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        },
+        "seconds": 0.004407541000091442
+      },
+      {
+        "cost": null,
+        "seed": 42,
+        "ttft": null,
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "retry": 0,
+        "stage": "llm",
+        "usage": null,
+        "prompt": "A. Работа в Linux — В Linux доступен веб-интерфейс NimbusDesk. Для A\nB. Данные для диагностики — Поддержке достаточно описания ошибки, времени и \nC. Приоритет обращений — P1 — подтверждённая API полная недоступность сер\nD. В доступных данных нет ответа. Уточните вопрос или обратитесь в поддержку.\nВопрос: Как запустить Linux клиент?",
+        "reason": "local CPU",
+        "status": "ReadTimeout",
+        "seconds": 25.0156477190003,
+        "revision": "evidence-v1",
+        "temperature": 0
+      },
+      {
+        "cost": null,
+        "seed": 42,
+        "ttft": null,
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "retry": 1,
+        "stage": "llm",
+        "usage": null,
+        "prompt": "A. Работа в Linux — В Linux доступен веб-интерфейс NimbusDesk. Для A\nB. Данные для диагностики — Поддержке достаточно описания ошибки, времени и \nC. Приоритет обращений — P1 — подтверждённая API полная недоступность сер\nD. В доступных данных нет ответа. Уточните вопрос или обратитесь в поддержку.\nВопрос: Как запустить Linux клиент?",
+        "reason": "local CPU",
+        "status": "ReadTimeout",
+        "seconds": 25.016911469000206,
+        "revision": "evidence-v1",
+        "temperature": 0
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.004090165999969031
+      }
+    ],
+    "total": 50.18366385499985,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "reason": "ReadTimeout",
+    "blocked": [],
+    "simulate": false
+  },
+  {
+    "op": "message",
+    "rid": "3094a6925d364db095c234f51b56f81a",
+    "build": "1a96aac869862639",
+    "first": null,
+    "state": "error",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.01132862499980547
+      },
+      {
+        "args": {},
+        "retry": 0,
+        "stage": "get_account",
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "tenant_id": "aurora",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "status": "ok",
+        "seconds": 0.0626624169999559
+      },
+      {
+        "args": {},
+        "retry": 0,
+        "stage": "get_account",
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "tenant_id": "aurora",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "status": "ok",
+        "seconds": 0.005278249999946638
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.0032509590000699973
+      }
+    ],
+    "total": 0.1662386250000054,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "reason": "limit",
+    "simulate": false
+  },
+  {
+    "op": "message",
+    "rid": "86d2a1c7853f4ed4a6a62f651b769878",
+    "build": "1a96aac869862639",
+    "first": null,
+    "state": "cancelled",
+    "steps": [
+      {
+        "used": false,
+        "stage": "history",
+        "status": "ok",
+        "seconds": 0.002805874999921798
+      },
+      {
+        "stage": "commit",
+        "status": "ok",
+        "seconds": 0.0016185420001875173
+      }
+    ],
+    "total": 0.118583875000013,
+    "config": "baseline",
+    "corpus": "69820e08330a781f",
+    "simulate": false
+  }
+]

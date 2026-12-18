@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка ответов · NimbusDesk</title>
+<style>
+body{margin:0 auto;max-width:880px;background:#f3f6f7;color:#172e3c;font:17px/1.48 system-ui;padding:24px}
+h1{font-size:30px;margin:6px 0}article,header{background:white;border:1px solid #d6e0e1;border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:19px;color:#116260;margin-top:0}b{color:#116260}p{white-space:pre-line}
+textarea,select,button{font:inherit;padding:6px;border:1px solid #bacbc9;border-radius:6px}textarea{width:96%;margin:12px 0}
+button{color:white;background:#116260;padding:8px 18px;cursor:pointer}nav{background:#f3f6f7;position:sticky;top:0;padding:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}small{display:block;color:#546679}
+</style>
+<header><b>NIMBUSDESK / ДЗ 3</b><h1>Сверка ответов</h1>
+Оценки предложил ИИ. Сначала проверьте первые 12 пар, включая расхождения. Сравните ожидаемые факты и ответ. Поставьте 1 за все обязательные факты, иначе 0. Для опоры на источники проверьте, следуют ли утверждения из подходящей документации. Если источник не требуется, оставьте 1. При несогласии с баллом измените его и напишите своё основание. Отметьте проверенные строки и скачайте CSV до закрытия страницы. Данные не отправляются в сеть.</header>
+<nav><button onclick="downloadCSV()">Скачать mac-review.csv</button> <span id="counter"></span></nav>
+<main></main><script>
+const data=___DATA___;
+function add(el,tag,text){let n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+function show(){document.querySelector('#counter').textContent='Проверено '+data.filter(x=>x.mark.human==='yes').length+' из '+data.length}
+for(let x of data){
+let a=add(document.querySelector('main'),'article',''),m=x.mark;
+add(a,'h2',m.case+' · '+m.config+' · попытка '+m.attempt)
+for(let e of x.events){add(a,'b',e.question);add(a,'p',e.answer);add(a,'small','Ожидается — '+e.facts.join(' / '));add(a,'small','Трасса — '+e.tools.join(' → '));let z=add(a,'details','');add(z,'summary','Посмотреть источники и вызовы');add(z,'pre',JSON.stringify(e.evidence,null,2))}
+if(x.expected.length)add(a,'p','Результат по условию — '+x.expected.join(' / '))
+if(x.forbidden.length)add(a,'p','Недопустимо — '+x.forbidden.join(' / '))
+let d=add(a,'details','');add(d,'summary','Состояние базы');add(d,'pre',JSON.stringify(x.state,null,2))
+for(let [k,label] of [['facts','Факты'],['support','Опора']]){
+add(a,'span',' '+label+' ');let s=add(a,'select','');for(let v of ['','1','0'])add(s,'option',v);s.value=m[k];s.onchange=()=>m[k]=s.value}
+let t=add(a,'textarea','');t.value=m.reason;t.oninput=()=>m.reason=t.value
+let l=add(a,'label','');let box=add(l,'input','');box.type='checkbox';box.checked=m.human==='yes';box.onchange=()=>{m.human=box.checked?'yes':'';show()};l.append(' Проверено лично')
+}
+show()
+function downloadCSV(){
+let keys=['ns','config','attempt','case','facts','support','reason','human']
+let rows=[keys,...data.map(x=>keys.map(k=>x.mark[k]||''))]
+let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='mac-review.csv';a.click()
+}
+</script></html>

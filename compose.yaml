@@ -1,0 +1,33 @@
+name: nimbus_hw3
+x-app: &app
+  image: nimbus:1
+  volumes: [".:/app:ro", "./results:/app/results"]
+  env_file: .env
+  depends_on:
+    db: {condition: service_healthy}
+services:
+  db:
+    image: postgres:17.5-alpine
+    env_file: .env
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 2s
+      retries: 20
+  domain:
+    <<: *app
+    command: uvicorn domain:app --port 9000 --host 0.0.0.0
+  model:
+    image: nimbus:1
+    profiles: [local]
+    volumes: [".:/app:ro"]
+    command: uvicorn model:app --port 9000 --host 0.0.0.0
+  agent:
+    <<: *app
+    build: .
+    environment:
+      CONFIG: ${CONFIG:-baseline}
+    ports: ["127.0.0.1:8090:9000"]
+    command: uvicorn agent:app --port 9000 --host 0.0.0.0
+volumes:
+  pg:
